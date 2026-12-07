@@ -183,3 +183,41 @@ h2.ek-title {
 .ek-btn:hover {
   background: #3cf29c;
 }
+
+/* Movimento discreto, apenas para quem nao pediu reducao de movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ek-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .ek-enter {
+    animation: ek-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .ek-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ek-reveal.ek-in {
+    opacity: 1;
+    transform: none;
+  }
+  .ek-btn:hover {
+    transform: translateY(-2px);
+  }
+  .ek-btn {
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .ek-site #cases li,
+  .ek-site #metodologia li {
+    transition: opacity 0.6s ease, transform 0.6s ease, background-color 0.25s;
+  }
+}
+.ek-site #cases li:hover {
+  background-color: rgb(255 255 255 / 0.035);
+}
+.ek-site #metodologia li:hover {
+  background-color: #f6f5f1;
+}

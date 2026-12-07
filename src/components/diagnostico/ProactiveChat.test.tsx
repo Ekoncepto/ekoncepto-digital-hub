@@ -102,7 +102,7 @@ describe('ProactiveChat — pós-formulário na /shopee', () => {
 
     // P1 — faturamento (single-choice).
     await screen.findByText(/quanto sua empresa fatura por mês/i, {}, { timeout: 8000 });
-    await user.click(screen.getByRole('button', { name: /Até R\$ 10 mil\/mês/ }));
+    await user.click(screen.getByRole('button', { name: /R\$ 10 mil – R\$ 50 mil/ }));
 
     // P2 — marketplace (multi + Enviar).
     await screen.findByText(/onde você vende hoje/i, {}, { timeout: 8000 });
@@ -168,7 +168,28 @@ describe('ProactiveChat — pós-formulário na /shopee', () => {
     expect(cta).toHaveAttribute('href', expect.stringContaining('wa.me'));
     // A mensagem pré-preenchida inclui o faturamento do lead.
     expect(decodeURIComponent(cta.getAttribute('href') ?? '')).toContain(
-      'Faturamento: Até R$ 10k/mês'
+      'Faturamento: R$ 10k–50k/mês'
     );
   }, 60000);
+});
+
+describe('ProactiveChat — corte de faturamento', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    localStorage.clear();
+  });
+
+  it('barra quem fatura até R$ 10 mil logo na primeira pergunta', async () => {
+    const user = userEvent.setup();
+    render(<ProactiveChat />);
+
+    await user.click(screen.getByRole('button', { name: 'Falar com especialista' }));
+    await screen.findByText(/quanto sua empresa fatura por mês/i, {}, { timeout: 8000 });
+    await user.click(screen.getByRole('button', { name: /Até R\$ 10 mil\/mês/ }));
+
+    expect(
+      await screen.findByText(/faturam acima de R\$ 10 mil/i, {}, { timeout: 8000 })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/onde você vende hoje/i)).not.toBeInTheDocument();
+  }, 30000);
 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEkMotion } from '@/hooks/useEkMotion';
 import { HeaderLp } from '@/components/sections/lp/HeaderLp';
 import { HeroLp } from '@/components/sections/lp/HeroLp';
 import { Footer } from '@/components/sections/Footer';
@@ -12,12 +13,15 @@ import ErrorBoundary from '@/components/common/ErrorBoundary';
 import { WhatWeDoLp } from '@/components/sections/lp/WhatWeDoLp';
 import SuccessCasesLp from '@/components/sections/lp/SuccessCasesLp';
 import { Services } from '@/components/sections/Services';
+import { DataLp } from '@/components/sections/lp/DataLp';
 import { Process } from '@/components/sections/Process';
 import { AboutLp } from '@/components/sections/lp/AboutLp';
 import { ContactCTALp } from '@/components/sections/lp/ContactCTALp';
 import { Faq } from '@/components/sections/Faq';
 
 const Lp = () => {
+  useEkMotion();
+
   return (
     <div className="ek-site">
       <HeaderLp />
@@ -32,6 +36,9 @@ const Lp = () => {
         </ErrorBoundary>
         <ErrorBoundary>
           <Services />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <DataLp />
         </ErrorBoundary>
         <ErrorBoundary>
           <Process />

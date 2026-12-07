@@ -28,6 +28,7 @@ export const HeaderLp = () => {
       'metodologia',
       'cases',
       'servicos',
+      'dados',
       'processo',
       'about',
       'contato',
@@ -54,6 +55,7 @@ export const HeaderLp = () => {
     { href: '#metodologia', label: 'O que fazemos', id: 'metodologia' },
     { href: '#cases', label: 'Cases', id: 'cases' },
     { href: '#servicos', label: 'Serviços', id: 'servicos' },
+    { href: '#dados', label: 'Dados', id: 'dados' },
     { href: '#processo', label: 'Processo', id: 'processo' },
     { href: '#about', label: 'Sobre', id: 'about' },
   ];

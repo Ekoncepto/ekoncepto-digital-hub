@@ -32,8 +32,8 @@ export const WhatWeDoLp = () => (
           Cuidamos da sua venda em marketplaces, de ponta a ponta.
         </h2>
         <p className="text-lg text-gray-600 mb-8">
-          Para marcas e indústrias que querem começar a vender no Mercado Livre, Amazon e Shopee,
-          ou que já vendem e querem escalar.
+          Para marcas e indústrias que já vendem e querem escalar no Mercado Livre, Amazon e
+          Shopee.
         </p>
         <a href={whatsappLink('contact')} target="_blank" rel="noopener noreferrer" className="ek-btn">
           Quero entender o meu caso

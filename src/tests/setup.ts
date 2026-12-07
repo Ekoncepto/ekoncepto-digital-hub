@@ -33,3 +33,11 @@ const mockResizeObserver = vi.fn(() => ({
 }));
 
 vi.stubGlobal('ResizeObserver', mockResizeObserver);
+
+// NUNCA enviar dados reais durante os testes: o .env local aponta para a
+// planilha de produção. Zera o webhook e bloqueia qualquer chamada de rede.
+vi.stubEnv('VITE_GOOGLE_SHEETS_WEBHOOK_URL', '');
+vi.stubGlobal(
+  'fetch',
+  vi.fn(() => Promise.resolve(new Response('ok')))
+);

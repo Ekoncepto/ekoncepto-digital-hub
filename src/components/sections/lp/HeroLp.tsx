@@ -28,18 +28,18 @@ export const HeroLp = () => {
       <div className="container mx-auto px-5 sm:px-6 pt-14 md:pt-24">
         <div className="grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-end">
           <div>
-            <p className="mb-5 text-sm font-semibold text-[#0fea81]">
+            <p className="ek-enter mb-5 text-sm font-semibold text-[#0fea81]">
               Especialistas que estiveram dentro do Mercado Livre
             </p>
-            <h1 className="ek-title text-5xl sm:text-6xl lg:text-7xl">
+            <h1 className="ek-title ek-enter [animation-delay:80ms] text-5xl sm:text-6xl lg:text-7xl">
               Sua marca vendendo mais nos marketplaces, com método.
             </h1>
-            <p className="mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-gray-200">
+            <p className="ek-enter [animation-delay:180ms] mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-gray-200">
               Somos uma consultoria que cuida da sua operação no Mercado Livre, Amazon e Shopee: anúncios, mídia, preço e logística, junto com o seu time.
             </p>
           </div>
 
-          <div className="border-t-4 border-[#0fea81] bg-white/[0.04] p-6 md:p-8">
+          <div className="ek-enter [animation-delay:280ms] border-t-4 border-[#0fea81] bg-white/[0.04] p-6 md:p-8">
             <h2 className="text-xl font-bold mb-4">Diagnóstico gratuito</h2>
             <ul className="mb-7 divide-y divide-white/10 text-gray-300">
               {entregas.map(entrega => (
@@ -69,7 +69,7 @@ export const HeroLp = () => {
               className="grid grid-cols-[10.5rem_1fr] items-center gap-4 py-4 md:flex md:flex-col-reverse md:items-start md:justify-end md:gap-0 md:py-0"
             >
               <dt className="order-2 text-base md:order-none md:text-sm text-gray-300">{stat.label}</dt>
-              <dd className="ek-title whitespace-nowrap text-4xl md:text-5xl text-[#0fea81]">
+              <dd className="ek-title tabular-nums whitespace-nowrap text-4xl md:text-5xl text-[#0fea81]">
                 {stat.value}
               </dd>
             </div>

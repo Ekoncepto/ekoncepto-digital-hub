@@ -36,7 +36,7 @@ async function answerQuiz(user: ReturnType<typeof userEvent.setup>) {
   expect(
     await screen.findByText('Quanto sua empresa fatura por mês?', {}, FIND)
   ).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: /Até R\$ 10 mil\/mês/ }));
+  await user.click(screen.getByRole('button', { name: /R\$ 10 mil – R\$ 50 mil/ }));
 
   // P2 — marketplace (multi-choice + Continuar).
   await screen.findByText('Onde você vende hoje?', {}, FIND);
@@ -104,7 +104,7 @@ describe('DiagnosticoQuiz — pós-formulário do fluxo /shopee', () => {
     // A mensagem pré-preenchida inclui o faturamento do lead (regressão:
     // era omitido quando marcava "Ainda não vendo (R$ 0)").
     expect(decodeURIComponent(cta.getAttribute('href') ?? '')).toContain(
-      'Faturamento: Até R$ 10k/mês'
+      'Faturamento: R$ 10k–50k/mês'
     );
   }, 60000);
 
@@ -123,4 +123,26 @@ describe('DiagnosticoQuiz — pós-formulário do fluxo /shopee', () => {
       screen.queryByText(/entrará em contato com você/i)
     ).not.toBeInTheDocument();
   }, 60000);
+});
+
+describe('DiagnosticoQuiz — corte de faturamento', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/diagnostico?source=hero');
+    localStorage.clear();
+  });
+
+  it.each([/Ainda não vendo/, /Até R\$ 10 mil\/mês/])(
+    'barra quem responde %s na primeira pergunta',
+    async opcao => {
+      const user = userEvent.setup();
+      render(<DiagnosticoQuiz />);
+
+      await screen.findByText('Quanto sua empresa fatura por mês?', {}, FIND);
+      await user.click(screen.getByRole('button', { name: opcao }));
+
+      expect(await screen.findByText(/fatura acima de R\$ 10 mil/i, {}, FIND)).toBeInTheDocument();
+      expect(screen.queryByText('Onde você vende hoje?')).not.toBeInTheDocument();
+    },
+    30000
+  );
 });

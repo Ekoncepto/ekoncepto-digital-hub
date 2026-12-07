@@ -8,7 +8,7 @@ export const Services = () => (
         <h2 className="ek-title text-4xl md:text-5xl text-gray-900 mb-4">
           Soluções completas para cada etapa do seu negócio
         </h2>
-        <p className="text-lg text-gray-600">Da primeira venda à expansão nacional.</p>
+        <p className="text-lg text-gray-600">Da entrada em novos marketplaces à expansão nacional.</p>
       </div>
 
       <div className="grid gap-px bg-gray-300 border border-gray-300 lg:grid-cols-3">

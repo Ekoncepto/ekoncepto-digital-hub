@@ -31,7 +31,7 @@ export const FoundersGridLp = () => (
               width={200}
               height={200}
               loading="lazy"
-              className="size-[200px] shrink-0 object-cover grayscale"
+              className="size-[200px] shrink-0 rounded-md object-cover"
             />
             <div>
               <h3 className="text-2xl font-bold text-gray-900">{founder.name}</h3>

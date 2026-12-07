@@ -231,7 +231,7 @@ export default function ProactiveChat() {
         setTimeout(() => {
           pushMsg(
             'bot',
-            'Nosso diagnóstico é para quem vende produtos físicos em marketplaces. No seu momento, ele não se aplica — mas preparamos guias gratuitos com os primeiros passos! 📚'
+            'Nosso diagnóstico é para empresas que vendem produtos físicos e faturam acima de R$ 10 mil por mês. Neste momento ele não se aplica, mas preparamos guias gratuitos com os primeiros passos.'
           );
           setIsDisqualified(true);
           submitLead(merged, { disqualified: true });

@@ -241,7 +241,7 @@ export function useDiagnosticoLead() {
         // aparecem na tela de sucesso). Útil pra você saber exatamente o
         // que o lead leu antes de falar com você.
         diagnostico:
-          (disqualified ? '[DESCARTADO — quer começar do zero] ' : '') +
+          (disqualified ? '[DESCARTADO — fora do perfil] ' : '') +
           insightsToText(data),
         // metadados úteis para auditoria
         _timestamp: new Date().toISOString(),

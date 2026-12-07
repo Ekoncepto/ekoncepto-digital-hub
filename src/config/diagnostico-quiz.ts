@@ -109,8 +109,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'faturamento',
     question: 'Quanto sua empresa fatura por mês?',
-    subtitle: 'Não se preocupe — todos os cases começaram pequenos.',
+    subtitle: 'Isso define o tipo de diagnóstico que faz sentido para você.',
     type: 'single-choice',
+    // Atendemos quem já fatura acima de R$ 10 mil/mês.
+    disqualifyValues: ['nao-vendo', 'ate-10k'],
     options: [
       { value: 'nao-vendo', label: 'Ainda não vendo (R$ 0)', emoji: '🚀' },
       { value: 'ate-10k', label: 'Até R$ 10 mil/mês', emoji: '🌱' },

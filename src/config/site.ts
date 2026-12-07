@@ -160,6 +160,7 @@ const WHATSAPP_MESSAGES: Record<string, string> = {
   floating: 'Olá! Vim pelo site e gostaria de falar com um especialista.',
   footer: 'Olá! Vim pelo rodapé do site e gostaria de falar com um especialista.',
   thankyou: 'Olá! Acabei de preencher o formulário e quero falar com um especialista.',
+  dados: 'Olá! Quero conhecer os dashboards de Mercado Livre.',
   'shopee-hero':
     'Olá! Vim do popup da Shopee. Quero vender mais na minha operação.',
   'shopee-cases':
@@ -648,7 +649,7 @@ export const services = [
   {
     id: 'implementacao',
     name: 'Implementação Rápida',
-    description: 'Sua loja operando em até 15 dias, do zero ao primeiro pedido.',
+    description: 'Para quem já vende em outros canais: loja no marketplace operando em até 15 dias.',
     icon: 'zap',
     cta: 'Quero começar',
     features: [

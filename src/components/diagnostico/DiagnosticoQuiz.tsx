@@ -347,7 +347,7 @@ function NotFitScreen() {
         <GraduationCap className="w-8 h-8" />
       </div>
       <h2 className="text-3xl font-bold tracking-tight mb-3">
-        Nosso diagnóstico é para quem vende produtos físicos em marketplaces
+        Nosso diagnóstico é para quem vende produtos físicos e fatura acima de R$ 10 mil por mês
       </h2>
       <p className="text-muted-foreground mb-8 leading-relaxed">
         No seu momento, o diagnóstico de operação não se aplica. Mas temos o
