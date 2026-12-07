@@ -20,6 +20,37 @@ import {
   QUIZ_QUESTIONS,
   QUIZ_LABELS,
 } from '@/config/diagnostico-quiz';
+import { readAttribution } from '@/lib/attribution';
+
+/**
+ * Conversão "Lead seller 10k+" no Google Ads.
+ *
+ * TROCAR o rótulo abaixo pelo rótulo da NOVA ação de conversão criada no
+ * Google Ads (formato AW-18388566804/XXXXXXXXXXXX). Enquanto estiver com o
+ * texto PREENCHER, a conversão qualificada não dispara.
+ */
+const GOOGLE_ADS_QUALIFIED_SEND_TO = 'AW-18388566804/enTrCLqUt8cdEJSGrcBE';
+
+/** Conversão antiga ("Inscrição"): fica como secundária no Google Ads. */
+const GOOGLE_ADS_ALL_LEADS_SEND_TO = 'AW-18388566804/071vCNLjqeEcEJSGrcBE';
+
+/**
+ * Valor de cada lead por faixa de faturamento (em R$), usado pelo Google
+ * Ads para dar lance nos leads maiores. Faixas fora desta tabela (ainda
+ * não vende, até 10 mil) NÃO disparam a conversão qualificada.
+ */
+const LEAD_VALUE_BY_REVENUE: Record<string, number> = {
+  '10k-50k': 100,
+  '50k-100k': 250,
+  '100k-500k': 500,
+  '500k+': 1000,
+};
+
+/** Devolve o valor do lead, ou null se ele não é qualificado (< R$ 10 mil). */
+function qualifiedLeadValue(answers: Record<string, string>): number | null {
+  const v = LEAD_VALUE_BY_REVENUE[answers.faturamento ?? ''];
+  return typeof v === 'number' ? v : null;
+}
 
 /**
  * Transforma os insights do diagnóstico (array de objetos) num texto
@@ -198,6 +229,8 @@ export function useDiagnosticoLead() {
       const disqualified = opts?.disqualified ?? false;
       const message = buildDiagnosticMessage(data, source);
       const whatsappUrl = whatsappDirectLink('default', message);
+      const attribution = readAttribution();
+      const leadValue = disqualified ? null : qualifiedLeadValue(data);
 
       // Honeypot: campo que só bots preenchem. Se vier, descarta silenciosamente.
       const payload = {
@@ -215,6 +248,20 @@ export function useDiagnosticoLead() {
         _referrer: typeof document !== 'undefined' ? document.referrer : '',
         _userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
         _page: typeof window !== 'undefined' ? window.location.pathname : '',
+        // Origem real do lead (gravada pelo attribution.ts na 1ª página).
+        utm_source: attribution.utm_source ?? '',
+        utm_medium: attribution.utm_medium ?? '',
+        utm_campaign: attribution.utm_campaign ?? '',
+        utm_term: attribution.utm_term ?? '',
+        utm_content: attribution.utm_content ?? '',
+        gclid: attribution.gclid ?? '',
+        gbraid: attribution.gbraid ?? '',
+        wbraid: attribution.wbraid ?? '',
+        fbclid: attribution.fbclid ?? '',
+        landing_page: attribution.landing_page ?? '',
+        first_referrer: attribution.first_referrer ?? '',
+        lead_qualificado: leadValue !== null ? 'sim' : 'nao',
+        lead_valor: leadValue ?? 0,
       };
 
       // Event ID para atribuição/deduplicação da conversão no ChatGPT Ads.
@@ -223,10 +270,36 @@ export function useDiagnosticoLead() {
       // ===== Conversões: SÓ para leads QUALIFICADOS =====
       // Lead descartado não conta conversão em nenhuma plataforma.
       if (!disqualified) {
-        // Conversão do Google Ads (AW-18388566804).
         if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          // 1) Conversão antiga "Inscrição" (todos os leads não descartados).
+          //    No Google Ads ela passa a ser SECUNDÁRIA: só observa, não
+          //    entra no lance.
           window.gtag('event', 'conversion', {
-            send_to: 'AW-18388566804/071vCNLjqeEcEJSGrcBE',
+            send_to: GOOGLE_ADS_ALL_LEADS_SEND_TO,
+            transaction_id: `${eventId}_all`,
+          });
+
+          // 2) Conversão nova "Lead seller 10k+": só quem fatura R$ 10 mil
+          //    ou mais, com valor por faixa. Esta é a PRINCIPAL.
+          if (
+            leadValue !== null &&
+            !GOOGLE_ADS_QUALIFIED_SEND_TO.includes('PREENCHER')
+          ) {
+            window.gtag('event', 'conversion', {
+              send_to: GOOGLE_ADS_QUALIFIED_SEND_TO,
+              value: leadValue,
+              currency: 'BRL',
+              transaction_id: eventId,
+            });
+          }
+
+          // 3) GA4: evento padrão de lead, para ver leads por canal no GA4.
+          //    Marcar "generate_lead" como evento-chave no GA4.
+          window.gtag('event', 'generate_lead', {
+            currency: 'BRL',
+            value: leadValue ?? 0,
+            lead_faturamento: data.faturamento ?? '',
+            lead_qualificado: leadValue !== null ? 'sim' : 'nao',
           });
         }
 

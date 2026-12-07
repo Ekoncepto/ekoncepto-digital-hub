@@ -38,5 +38,10 @@ const { title } = Astro.props;
 	<body>
 		<slot />
 		<WhatsAppWrapper />
+		<!-- Guarda utm_* e gclid da página de entrada para o formulário de diagnóstico -->
+		<script>
+			import { captureAttribution } from '@/lib/attribution';
+			captureAttribution();
+		</script>
 	</body>
 </html>
