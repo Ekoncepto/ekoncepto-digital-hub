@@ -82,6 +82,16 @@ const foto = '/images/lucas-reina-links.webp';
           Estratégia e escala em marketplaces para marcas que querem crescer com lucro.
         </p>
 
+        <dl>
+          {numeros.map((n) => (
+            <div>
+              <dt>{n.texto}</dt>
+              <dd>{n.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="nota">Números da Ekoncepto.</p>
+
         {grupos.map((grupo) => (
           <section>
             <h2>{grupo.label}</h2>
@@ -100,16 +110,6 @@ const foto = '/images/lucas-reina-links.webp';
             </ul>
           </section>
         ))}
-
-        <dl>
-          {numeros.map((n) => (
-            <div>
-              <dt>{n.texto}</dt>
-              <dd>{n.valor}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="nota">Números da Ekoncepto.</p>
       </main>
     </div>
   </body>
@@ -166,7 +166,7 @@ const foto = '/images/lucas-reina-links.webp';
   li small { display: block; margin-top: 3px; font-size: 14px; color: var(--cinza); }
   li svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-  dl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-top: 40px; }
+  dl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-top: 28px; }
   dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   dd { font-size: 28px; font-stretch: 72%; font-weight: 800; white-space: nowrap; }
   dt { font-size: 12px; line-height: 1.35; color: var(--cinza); }
