@@ -1,0 +1,182 @@
+---
+import { siteMetadata, socialProof } from '@/config/site';
+import { founders } from '@/config/founders';
+
+// Página de links (estilo linktree). Não usa o Layout padrão de propósito:
+// assim o chat flutuante não cobre os botões.
+const lucas = founders.find((f) => f.name === 'Lucas Reina')!;
+
+// Número pessoal, só dígitos com DDI e DDD (ex.: 5511999999999).
+// Se ficar vazio, o botão de WhatsApp não aparece.
+const meuWhatsapp = '5511919416730';
+
+const contatos = [
+  ...(meuWhatsapp
+    ? [{ title: 'Falar com a Ekoncepto', detail: 'WhatsApp', url: `https://wa.me/${meuWhatsapp}` }]
+    : []),
+  { title: 'LinkedIn', detail: 'in/lucasreina', url: lucas.linkedin },
+  { title: 'Instagram', detail: '@lucasrreina', url: lucas.instagram },
+];
+
+const projetos = [
+  { title: 'Ekoncepto', detail: 'Consultoria para vender em marketplaces', url: siteMetadata.siteUrl },
+  { title: 'Luntra', detail: 'Fotos para marketplaces feitas com IA', url: 'https://luntra.ia.br/' },
+];
+
+const grupos = [
+  { label: 'O que eu faço', links: projetos },
+  { label: 'Contato direto', links: contatos },
+];
+
+const numeros = [
+  { valor: socialProof.totalRevenue, texto: socialProof.totalRevenueDescription },
+  { valor: socialProof.brandsServed, texto: 'marcas aceleradas' },
+  { valor: socialProof.averageGrowth, texto: socialProof.averageGrowthDescription },
+];
+
+const title = 'Lucas Reina | Ekoncepto';
+const description = 'Fundador da Ekoncepto. Marketplaces: Mercado Livre, Amazon e Shopee.';
+const canonical = new URL('/linktree', siteMetadata.siteUrl).href;
+const foto = '/images/lucas-reina-links.webp';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1210" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(foto, siteMetadata.siteUrl).href} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" />
+
+    <!-- Mesma tag GA4 do restante do site -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-JTHKQTB86Z"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JTHKQTB86Z');
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <img src={foto} width="960" height="1020" alt="Lucas Reina sentado à mesa, sorrindo" />
+        <h1>Lucas<br />Reina</h1>
+      </header>
+
+      <main>
+        <p class="lead">
+          Fundador da Ekoncepto
+        </p>
+        <p class="bio">
+          Estratégia e escala em marketplaces para marcas que querem crescer com lucro.
+        </p>
+
+        {grupos.map((grupo) => (
+          <section>
+            <h2>{grupo.label}</h2>
+            <ul>
+              {grupo.links.map((link) => (
+                <li>
+                  <a href={link.url}>
+                    <span>
+                      <strong>{link.title}</strong>
+                      <small>{link.detail}</small>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <dl>
+          {numeros.map((n) => (
+            <div>
+              <dt>{n.texto}</dt>
+              <dd>{n.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="nota">Números da Ekoncepto.</p>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root { --tinta: #f2f1ec; --papel: #0b1210; --verde: #0fea81; --cinza: #9aa8a1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: Archivo, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 520px; margin: 0 auto; }
+
+  .hero { position: relative; background: var(--papel); }
+  .hero img { display: block; width: 100%; height: auto; }
+  .hero h1 {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    font-size: clamp(64px, 19vw, 100px);
+    font-stretch: 68%;
+    font-weight: 800;
+    line-height: .86;
+    text-transform: uppercase;
+    color: var(--verde);
+    text-shadow: 0 2px 24px rgb(0 0 0 / .45);
+  }
+
+  main { padding: 28px 24px 48px; }
+  .lead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+  .bio { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--cinza); }
+
+  section { margin-top: 36px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--cinza); padding-bottom: 10px; border-bottom: 2px solid var(--tinta); }
+  ul { list-style: none; }
+  li { border-bottom: 1px solid #26322d; }
+  li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .15s;
+  }
+  li a:hover, li a:focus-visible { background: var(--verde); color: var(--papel); outline: none; }
+  li a:focus-visible { box-shadow: inset 0 0 0 2px var(--tinta); }
+  li a:hover small, li a:focus-visible small { color: var(--papel); }
+  li strong { display: block; font-size: 24px; font-stretch: 82%; font-weight: 700; line-height: 1.15; }
+  li small { display: block; margin-top: 3px; font-size: 14px; color: var(--cinza); }
+  li svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  dl { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-top: 40px; }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dd { font-size: 28px; font-stretch: 72%; font-weight: 800; white-space: nowrap; }
+  dt { font-size: 12px; line-height: 1.35; color: var(--cinza); }
+  .nota { margin-top: 12px; font-size: 11px; color: var(--cinza); }
+
+  @media (min-width: 900px) {
+    .page { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .hero { position: sticky; top: 0; height: 100vh; }
+    .hero img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .hero h1 { left: 40px; bottom: 32px; font-size: 128px; }
+    main { width: 100%; max-width: 560px; align-self: center; justify-self: center; padding: 56px 40px; }
+  }
+</style>
