@@ -1,56 +1,68 @@
-import React from 'react';
 import { founders } from '@/config/founders';
-import FounderCard from '@/components/common/FounderCard';
-import { motion } from 'framer-motion';
 
-/**
- * LP-only Founders — shows all founders side by side in a responsive grid
- * instead of the auto-playing carousel used on the home.
- *
- * Rationale: with two partners, a grid lets the visitor see both at once
- * and compare, rather than waiting for the autoplay to reveal the second.
- * The grid collapses to a single column on mobile so the bios stay
- * readable (the FounderCard bio is long-form).
- */
-export const FoundersGridLp = () => {
-  return (
-    <motion.div
-      data-testid="founders-section"
-      className="py-16 md:py-24"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.7, delay: 0.2 }}
-    >
-      <div className="container">
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
-            Conheça os Fundadores
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Nossa equipe de liderança combina experiência, paixão e um compromisso inabalável com o
-            sucesso de nossos clientes.
-          </p>
-        </div>
-
-        {/* Grid: 2 columns on desktop, 1 column on mobile (bios are long-form). */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
-          {founders.map((founder, index) => (
-            <motion.div
-              key={index}
-              className="flex justify-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-            >
-              <FounderCard founder={founder} />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
+// Retratos em alta para esta seção. O de Victor só existe em 400px,
+// por isso os dois são exibidos em no máximo 200px (nítidos em tela retina).
+const retratos: Record<string, string> = {
+  'Victor Amorim': '/images/founder-victor.webp',
+  'Lucas Reina': '/images/founder-lucas.webp',
 };
+
+export const FoundersGridLp = () => (
+  <div data-testid="founders-section">
+    <div className="max-w-2xl mb-12">
+      <h2 className="ek-title text-4xl md:text-5xl text-gray-900 mb-4">Quem fundou a Ekoncepto</h2>
+      <p className="text-lg text-gray-600">
+        No dia a dia, os projetos são conduzidos pela nossa equipe, com o método criado pelos
+        fundadores.
+      </p>
+    </div>
+
+    <div className="grid gap-12 lg:grid-cols-2">
+      {founders.map(founder => {
+        const [resumo, ...resto] = founder.bio.split('\n').map(p => p.trim());
+        return (
+          <article
+            key={founder.name}
+            className="flex flex-col gap-6 border-t border-gray-300 pt-8 sm:flex-row"
+          >
+            <img
+              src={retratos[founder.name] ?? founder.image}
+              alt={founder.name}
+              width={200}
+              height={200}
+              loading="lazy"
+              className="size-[200px] shrink-0 object-cover grayscale"
+            />
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900">{founder.name}</h3>
+              <p className="text-sm font-semibold text-gray-500">
+                {founder.title.replace(`${founder.name}, `, '')}
+              </p>
+              <p className="mt-3 text-gray-700">{resumo}</p>
+              <details className="mt-3 text-gray-700">
+                <summary className="cursor-pointer font-semibold text-gray-900">
+                  Ver trajetória
+                </summary>
+                {resto.map(paragrafo => (
+                  <p key={paragrafo} className="mt-3">
+                    {paragrafo}
+                  </p>
+                ))}
+              </details>
+              <p className="mt-4 flex gap-5 text-sm font-semibold text-gray-900">
+                <a href={founder.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+                  LinkedIn
+                </a>
+                <a href={founder.instagram} target="_blank" rel="noopener noreferrer" className="underline">
+                  Instagram
+                </a>
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+);
 
 export default FoundersGridLp;

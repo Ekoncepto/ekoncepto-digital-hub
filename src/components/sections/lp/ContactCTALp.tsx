@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Phone, Mail, ShieldCheck, Sparkles } from 'lucide-react';
-import { contactInfo, whatsappLink, socialProof } from '@/config/site';
+import { MessageCircle, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { contactInfo, whatsappLink } from '@/config/site';
 
 /**
  * LP-only ContactCTA — aspirational close.
@@ -15,19 +15,14 @@ export const ContactCTALp = () => {
   const phoneDigits = contactInfo.phone.replace(/[^\d+]/g, '');
 
   return (
-    <section id="contato" className="py-16 md:py-24 bg-gray-900 text-white">
+    <section id="contato" className="py-16 md:py-24 bg-[#0b1210] text-white">
       <div className="container text-center max-w-3xl mx-auto px-4">
-        <div className="flex justify-center mb-4">
-          <Sparkles className="w-10 h-10 text-primary" />
-        </div>
-
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-          Pare de competir com um pé amarrado.
+        <h2 className="ek-title text-4xl md:text-5xl">
+          Vamos olhar a sua operação juntos.
         </h2>
         <p className="text-gray-300 text-lg mt-4 max-w-2xl mx-auto">
-          Enquanto você tenta adivinhar o algoritmo, seus concorrentes já conversam com quem o
-          construiu. Em 30 minutos de diagnóstico, mostramos onde você está perdendo dinheiro — e o
-          caminho para os seus próprios números aqui em cima.
+          Em 30 minutos de diagnóstico, mostramos onde você está perdendo dinheiro e por onde
+          começar.
         </p>
 
         {/* What you get — make the offer concrete. Dark card on dark bg. */}
@@ -46,7 +41,7 @@ export const ContactCTALp = () => {
             </li>
             <li className="flex items-start gap-3">
               <span className="text-green-500 mt-0.5 font-bold">✓</span>
-              Um plano de ação de 90 dias desenhado por ex-insiders das plataformas
+              Um plano de ação de 90 dias desenhado por quem já trabalhou dentro das plataformas
             </li>
           </ul>
         </div>
@@ -74,10 +69,7 @@ export const ContactCTALp = () => {
           <span>Gratuito · Sem compromisso · Resposta em até 1 dia útil</span>
         </div>
 
-        {/* Micro proof — one last reminder of scale. */}
-        <p className="text-base text-gray-400 mt-3 mb-10">
-          {socialProof.totalRevenue} já movimentados para nossos clientes.
-        </p>
+        <div className="mb-10" />
 
         {/* Alternative channels — first time visible above the footer. */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8 border-t border-gray-700">

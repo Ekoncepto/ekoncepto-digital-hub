@@ -9,7 +9,7 @@ import ErrorBoundary from '@/components/common/ErrorBoundary';
 // MarketOverview is intentionally omitted on /lp: that section sells the e-commerce
 // opportunity itself, but /lp targets warm leads who already sell on marketplaces.
 // It stays on the home page where it serves organic/cold traffic and SEO.
-import { Methodology } from '@/components/sections/Methodology';
+import { WhatWeDoLp } from '@/components/sections/lp/WhatWeDoLp';
 import SuccessCasesLp from '@/components/sections/lp/SuccessCasesLp';
 import { Services } from '@/components/sections/Services';
 import { Process } from '@/components/sections/Process';
@@ -19,13 +19,13 @@ import { Faq } from '@/components/sections/Faq';
 
 const Lp = () => {
   return (
-    <>
+    <div className="ek-site">
       <HeaderLp />
 
       <main>
         <HeroLp />
         <ErrorBoundary>
-          <Methodology />
+          <WhatWeDoLp />
         </ErrorBoundary>
         <ErrorBoundary>
           <SuccessCasesLp />
@@ -48,7 +48,7 @@ const Lp = () => {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 };
 

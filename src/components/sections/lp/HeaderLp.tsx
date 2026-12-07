@@ -51,7 +51,7 @@ export const HeaderLp = () => {
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   const navLinks = [
-    { href: '#metodologia', label: 'Metodologia', id: 'metodologia' },
+    { href: '#metodologia', label: 'O que fazemos', id: 'metodologia' },
     { href: '#cases', label: 'Cases', id: 'cases' },
     { href: '#servicos', label: 'Serviços', id: 'servicos' },
     { href: '#processo', label: 'Processo', id: 'processo' },

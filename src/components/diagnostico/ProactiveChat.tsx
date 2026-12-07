@@ -51,7 +51,7 @@ const TYPING_DELAY_MS = 650;
 
 /** Versão "fala" de cada pergunta, mais conversacional que o quiz. */
 const QUESTION_PROMPTS: Record<string, string> = {
-  faturamento: 'Oi! 👋 Pra te indicar o caminho certo: quanto sua empresa fatura por mês?',
+  faturamento: 'Para indicar o caminho certo: quanto sua empresa fatura por mês?',
   marketplace:
     'Legal! E onde você vende hoje? Pode marcar mais de um 👇',
   'canal-offline':
@@ -167,7 +167,7 @@ export default function ProactiveChat() {
     setHasOpened(true);
     contactAnswersRef.current = {}; // reset ao abrir
     setPhase('open');
-    pushMsg('bot', 'Olá! Sou da E-Koncepto 👋');
+    pushMsg('bot', 'Olá! Sou da Ekoncepto.');
     setTimeout(() => askNext(0, {}), TYPING_DELAY_MS * 2);
   }
 
@@ -462,12 +462,6 @@ export default function ProactiveChat() {
           >
             <path d="M30.3139 14.3245C30.174 10.4932 28.5594 6.864 25.8073 4.1948C23.0552 1.52559 19.3784 0.0227244 15.5446 4.10118e-06H15.4722C12.8904 -0.00191309 10.3527 0.668375 8.10857 1.94491C5.86449 3.22145 3.99142 5.06026 2.67367 7.28039C1.35592 9.50053 0.6389 12.0255 0.593155 14.6068C0.547411 17.1882 1.17452 19.737 2.41278 22.0024L1.09794 29.8703C1.0958 29.8865 1.09712 29.9029 1.10182 29.9185C1.10651 29.9341 1.11448 29.9485 1.12518 29.9607C1.13588 29.973 1.14907 29.9828 1.16387 29.9896C1.17867 29.9964 1.19475 29.9999 1.21103 30H1.23365L9.01561 28.269C11.0263 29.2344 13.2282 29.7353 15.4586 29.7346C15.6004 29.7346 15.7421 29.7346 15.8838 29.7346C17.8458 29.6786 19.7773 29.2346 21.5567 28.4282C23.3352 27.6216 24.9478 26.4694 26.3098 25.0363C27.6514 23.6036 28.6962 21.9324 29.3832 20.0809C30.0704 18.2423 30.3867 16.2859 30.3139 14.3245Z" />
           </svg>
-          <span className="absolute -top-0.5 -right-0.5 flex w-5 h-5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping" />
-            <span className="relative inline-flex w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-bold items-center justify-center ring-2 ring-green-500">
-              1
-            </span>
-          </span>
         </span>
       </motion.button>
     );
@@ -481,18 +475,14 @@ export default function ProactiveChat() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
         transition={{ duration: 0.25 }}
-        className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] sm:w-96"
+        className="fixed inset-x-2 bottom-2 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]"
       >
-        <div className="bg-card border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh]">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden flex flex-col h-[min(640px,85dvh)]">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-primary text-primary-foreground shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center text-sm font-bold">
-                E
-              </span>
-              <div>
-                <p className="text-sm font-semibold leading-tight">E-Koncepto</p>
-                <p className="text-xs opacity-80 leading-tight">
+          <div className="flex items-center justify-between px-5 py-4 bg-[#0b1210] text-white shrink-0">
+            <div>
+              <p className="text-base font-bold leading-tight">Ekoncepto</p>
+              <p className="text-sm text-[#0fea81] leading-tight">
                   {phase === 'done'
                     ? isDisqualified
                       ? 'Guias pra começar'
@@ -501,30 +491,47 @@ export default function ProactiveChat() {
                         : 'Diagnóstico pronto!'
                     : phase === 'submitting'
                       ? 'Preparando diagnóstico...'
-                      : 'Online agora'}
-                </p>
-              </div>
+                      : 'Diagnóstico gratuito'}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded hover:bg-primary-foreground/10 transition-colors"
+              className="p-2 -mr-2 rounded hover:bg-white/10 transition-colors"
               aria-label="Fechar chat"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 
+          {/* Progresso: perguntas do quiz + campos de contato */}
+          <div className="h-1 bg-gray-200 shrink-0" aria-hidden="true">
+            <div
+              className="h-full bg-[#0fea81] transition-all duration-500"
+              style={{
+                width: `${
+                  phase === 'done' || phase === 'submitting'
+                    ? 100
+                    : Math.round(
+                        ((phase === 'input-contact' ? activeQuestions.length + contactIndex : qIndex) /
+                          (activeQuestions.length + CONTACT_ORDER.length)) *
+                          100
+                      )
+                }%`,
+              }}
+            />
+          </div>
+
           {/* Mensagens */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-muted/30">
+          <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 bg-[#f6f5f1]">
             {messages.map((m) => (
               <div
                 key={m.id}
                 className={cn(
-                  'max-w-[85%] px-3 py-2 rounded-2xl text-sm whitespace-pre-wrap',
+                  'max-w-[88%] px-4 py-3 rounded-lg text-[15px] leading-relaxed whitespace-pre-wrap',
                   m.from === 'bot'
-                    ? 'bg-background border border-border rounded-tl-sm'
-                    : 'bg-primary text-primary-foreground rounded-tr-sm ml-auto'
+                    ? 'bg-white text-gray-900 border border-gray-200'
+                    : 'bg-[#0b1210] text-white ml-auto w-fit'
                 )}
               >
                 {m.text}
@@ -573,7 +580,7 @@ export default function ProactiveChat() {
               {currentQ.type === 'multi-choice' ? (
                 // Multi-select: toggle + enviar
                 <div className="space-y-2">
-                  <div className="grid grid-cols-2 gap-2 max-h-44 overflow-y-auto">
+                  <div className="grid grid-cols-2 gap-2 max-h-[34dvh] overflow-y-auto">
                     {currentQ.options?.map((opt) => {
                       const selected = multiSelected.includes(opt.value);
                       return (
@@ -582,10 +589,10 @@ export default function ProactiveChat() {
                           type="button"
                           onClick={() => toggleMulti(opt.value)}
                           className={cn(
-                            'flex items-center gap-2 text-left text-sm px-3 py-2 rounded-lg border transition-colors',
+                            'flex items-center gap-2 text-left text-[15px] min-h-11 px-3 py-2 rounded-md border text-gray-900 transition-colors',
                             selected
-                              ? 'border-primary bg-accent'
-                              : 'border-border hover:border-primary'
+                              ? 'border-[#0b1210] bg-[#e4fcef]'
+                              : 'border-gray-300 hover:border-gray-900'
                           )}
                         >
                           {opt.icon ? (
@@ -597,9 +604,7 @@ export default function ProactiveChat() {
                                 loading="lazy"
                               />
                             </span>
-                          ) : (
-                            opt.emoji && <span aria-hidden>{opt.emoji}</span>
-                          )}
+                          ) : null}
                           <span className="flex-1 leading-tight">{opt.label}</span>
                           {selected && <Check className="w-3.5 h-3.5 shrink-0 text-primary" strokeWidth={3} />}
                         </button>
@@ -618,17 +623,16 @@ export default function ProactiveChat() {
                 </div>
               ) : (
                 // Single-choice: botões diretos
-                <div className="grid gap-2 max-h-40 overflow-y-auto">
+                <div className="grid gap-2 max-h-[34dvh] overflow-y-auto">
                   {currentQ.options?.map((opt) => (
                     <button
                       key={opt.value}
                       type="button"
                       onClick={() =>
-                        handleUserReply(opt.value, `${opt.emoji ?? ''} ${opt.label}`.trim())
+                        handleUserReply(opt.value, opt.label)
                       }
-                      className="flex items-center gap-2 w-full text-left text-sm px-3 py-2 rounded-lg border border-border hover:border-primary hover:bg-accent transition-colors"
+                      className="w-full text-left text-[15px] min-h-11 px-4 py-2 rounded-md border border-gray-300 text-gray-900 hover:border-gray-900 hover:bg-[#e4fcef] transition-colors"
                     >
-                      {opt.emoji && <span aria-hidden>{opt.emoji}</span>}
                       <span>{opt.label}</span>
                     </button>
                   ))}
@@ -654,7 +658,7 @@ export default function ProactiveChat() {
                       if (contactError) setContactError(null);
                     }}
                     className={cn(
-                      'h-10 text-sm',
+                      'h-11 text-base',
                       contactError && 'border-destructive focus-visible:ring-destructive'
                     )}
                   />
@@ -689,7 +693,7 @@ export default function ProactiveChat() {
           {(phase === 'typing' || phase === 'open') && (
             <div className="border-t border-border p-3 bg-background flex items-center gap-2 text-xs text-muted-foreground h-12 shrink-0">
               <Loader2 className="w-3 h-3 animate-spin" />
-              {phase === 'open' ? 'Iniciando...' : 'E-Koncepto está digitando...'}
+              {phase === 'open' ? 'Iniciando...' : 'Ekoncepto está digitando...'}
             </div>
           )}
         </div>

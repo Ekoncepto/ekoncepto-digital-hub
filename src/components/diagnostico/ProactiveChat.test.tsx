@@ -63,14 +63,14 @@ describe('ProactiveChat — abrir/fechar/reabrir', () => {
     act(() => {
       vi.advanceTimersByTime(3000);
     });
-    const mensagensAntes = screen.getAllByText(/E-Koncepto|fatura/i).length;
+    const mensagensAntes = screen.getAllByText(/Ekoncepto|fatura/i).length;
     expect(mensagensAntes).toBeGreaterThan(0);
 
-    // Fecha e reabre — a saudação "Olá! Sou da E-Koncepto" não pode duplicar.
+    // Fecha e reabre — a saudação "Olá! Sou da Ekoncepto" não pode duplicar.
     await user.click(screen.getByRole('button', { name: 'Fechar chat' }));
     await user.click(screen.getByRole('button', { name: 'Falar com especialista' }));
 
-    const saudacoes = screen.getAllByText(/Olá! Sou da E-Koncepto/i);
+    const saudacoes = screen.getAllByText(/Olá! Sou da Ekoncepto/i);
     expect(saudacoes).toHaveLength(1);
   });
 });

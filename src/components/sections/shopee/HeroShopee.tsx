@@ -55,8 +55,8 @@ export const HeroShopee = () => {
           </h1>
 
           {/* Authority sub — one line, with the big number + multi-channel scope.
-              whitespace-nowrap no valor: "+R$ 241M" tem espaço interno e o
-              browser quebrava entre "+R$" e "241M" em viewports estreitas. */}
+              whitespace-nowrap no valor: "+R$ 330M" tem espaço interno e o
+              browser quebrava entre "+R$" e "330M" em viewports estreitas. */}
           <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 text-white/95 font-medium">
             O método que já moveu{' '}
             <span className="whitespace-nowrap">{socialProof.totalRevenue}</span> em
@@ -92,7 +92,7 @@ export const HeroShopee = () => {
           {stats.map(stat => (
             <div key={stat.label} className="text-center">
               {/* nowrap: valor grande não pode quebrar no meio (ex. "+R$" e
-                  "241M" em linhas separadas) quando a coluna estreita. */}
+                  "330M" em linhas separadas) quando a coluna estreita. */}
               <div className="text-4xl md:text-5xl font-black text-white mb-2 whitespace-nowrap">
                 {stat.value}
               </div>

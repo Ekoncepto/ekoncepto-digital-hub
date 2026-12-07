@@ -146,3 +146,40 @@ All colors MUST be HSL.
     font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
   }
 }
+
+/* Identidade da pagina inicial (Lp). Escopada para nao afetar as demais paginas. */
+.ek-site,
+.ek-site h1,
+.ek-site h2,
+.ek-site h3 {
+  font-family: Archivo, system-ui, sans-serif;
+}
+.ek-site .dark-header {
+  --background: 156 24% 6%;
+}
+.ek-site section {
+  scroll-margin-top: 80px;
+}
+.ek-title {
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1.04;
+}
+h1.ek-title,
+h2.ek-title {
+  text-wrap: balance;
+}
+.ek-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #0fea81;
+  color: #0b1210;
+  font-weight: 700;
+  padding: 1rem 1.75rem;
+  transition: background-color 0.2s;
+}
+.ek-btn:hover {
+  background: #3cf29c;
+}

@@ -552,11 +552,11 @@ export const analytics = {
  *
  * Notes:
  * - `totalRevenue` = all-time GMV moved through our clients' marketplaces.
- * - Use the absolute figure (+R$ 241M) for authority; the 2026 figure
+ * - Use the absolute figure (+R$ 330M) for authority; the 2026 figure
  *   (+R$ 80M) can be surfaced later if we want a "this year" angle.
  */
 export const socialProof = {
-  totalRevenue: '+R$ 241M',
+  totalRevenue: '+R$ 330M',
   totalRevenueDescription: 'movimentados em marketplaces',
   revenue2026: '+R$ 80M',
   revenue2026Description: 'movimentados só em 2026',
@@ -627,7 +627,7 @@ export const services = [
     cta: 'Quero uma estratégia',
     features: [
       'Análise de concorrência',
-      'Plano de preciação',
+      'Plano de precificação',
       'Roadmap de implementação',
       'Métricas-chave de sucesso',
     ],
