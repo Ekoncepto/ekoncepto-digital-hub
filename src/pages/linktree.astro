@@ -112,6 +112,11 @@ const foto = '/images/lucas-reina-links.webp';
         ))}
       </main>
     </div>
+    <!-- Guarda utm_* e gclid de quem entra por esta página -->
+    <script>
+      import { captureAttribution } from '@/lib/attribution';
+      captureAttribution();
+    </script>
   </body>
 </html>
 
