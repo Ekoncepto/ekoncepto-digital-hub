@@ -221,3 +221,46 @@ h2.ek-title {
 .ek-site #metodologia li:hover {
   background-color: #f6f5f1;
 }
+
+/* /shopee: botoes e popup no laranja da campanha. */
+.shopee-theme .ek-btn {
+  background: #ee4d2d;
+  color: #fff;
+}
+.shopee-theme .ek-btn:hover {
+  background: #d73f22;
+}
+.shopee-theme .ek-btn.ek-btn-claro {
+  background: #fff;
+  color: #c93a18;
+}
+.shopee-theme .ek-btn.ek-btn-amarelo {
+  background: #ffd23f;
+  color: #1c110d;
+}
+.shopee-theme .ek-btn.ek-btn-amarelo:hover {
+  background: #ffdd6b;
+}
+.shopee-theme .ek-marca {
+  text-decoration: underline;
+  text-decoration-color: #ffd23f;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+}
+.shopee-theme #cases li:hover {
+  background-color: rgb(255 255 255 / 0.04);
+}
+.chat-shopee .bg-\[\#0b1210\] {
+  background-color: #ee4d2d;
+}
+.chat-shopee .text-\[\#0fea81\] {
+  color: #fff;
+}
+.chat-shopee .bg-\[\#0fea81\] {
+  background-color: #f69e15;
+}
+.chat-shopee .hover\:bg-\[\#e4fcef\]:hover,
+.chat-shopee .bg-\[\#e4fcef\] {
+  background-color: #ffe9e3;
+}

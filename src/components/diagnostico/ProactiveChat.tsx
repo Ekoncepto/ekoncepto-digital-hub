@@ -475,7 +475,10 @@ export default function ProactiveChat() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
         transition={{ duration: 0.25 }}
-        className="fixed inset-x-2 bottom-2 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]"
+        className={cn(
+          'fixed inset-x-2 bottom-2 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[420px]',
+          isShopeePage && 'chat-shopee'
+        )}
       >
         <div className="bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden flex flex-col h-[min(640px,85dvh)]">
           {/* Header */}

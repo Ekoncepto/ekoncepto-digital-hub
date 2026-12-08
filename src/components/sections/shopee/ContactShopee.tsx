@@ -1,4 +1,4 @@
-import { MessageCircle, Phone, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { MessageCircle, Phone, Mail, ShieldCheck } from 'lucide-react';
 import { contactInfo, whatsappLink } from '@/config/site';
 import { ShopeePromoReminder } from './ShopeeAdsPromo';
 
@@ -16,14 +16,10 @@ export const ContactShopee = () => {
   const phoneDigits = contactInfo.phone.replace(/[^\d+]/g, '');
 
   return (
-    <section id="contato" className="py-12 md:py-16 lg:py-20 bg-[#d4421f] text-white">
+    <section id="contato" className="py-12 md:py-16 lg:py-20 bg-[#1c110d] text-white">
       <div className="container text-center max-w-3xl mx-auto px-4">
-        <div className="flex justify-center mb-4">
-          <Sparkles className="w-10 h-10 text-[#F69E15]" />
-        </div>
-
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-          Pronto para dominar a Shopee?
+        <h2 className="ek-title text-4xl md:text-5xl mb-4">
+          Vamos olhar a sua operação na Shopee.
         </h2>
         <p className="text-white/90 text-lg mt-3 max-w-2xl mx-auto mb-8">
           Em 30 minutos de diagnóstico, mostramos onde sua operação na Shopee está perdendo dinheiro
@@ -42,7 +38,7 @@ export const ContactShopee = () => {
           rel="noopener noreferrer"
           aria-label="Falar com um especialista no WhatsApp"
         >
-          <span className="inline-flex items-center justify-center bg-[#EE4D2D] hover:bg-[#c93a18] text-white font-bold py-4 px-8 rounded-lg text-lg transition-all duration-300 transform hover:scale-105 shadow-xl ring-2 ring-white/30">
+          <span className="ek-btn ek-btn-amarelo text-lg">
             <MessageCircle className="mr-2" />
             Quero meu diagnóstico Shopee
           </span>
@@ -50,7 +46,7 @@ export const ContactShopee = () => {
 
         {/* Risk reversal right under the CTA. */}
         <div className="flex items-center justify-center gap-2 mb-10 text-base text-white/90">
-          <ShieldCheck className="w-5 h-5 text-[#F69E15]" />
+          <ShieldCheck className="w-5 h-5 text-[#FFD23F]" />
           <span>Gratuito · Sem compromisso · Resposta em 1 dia útil</span>
         </div>
 
@@ -61,15 +57,15 @@ export const ContactShopee = () => {
           </p>
           <ul className="space-y-3 text-base text-white/95">
             <li className="flex items-start gap-3">
-              <span className="text-[#F69E15] mt-0.5 font-bold">✓</span>
+              <span className="text-[#FFD23F] mt-0.5 font-bold">✓</span>
               Análise da sua conta, anúncios e concorrência na Shopee
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#F69E15] mt-0.5 font-bold">✓</span>
+              <span className="text-[#FFD23F] mt-0.5 font-bold">✓</span>
               Mapeamento das 3 maiores oportunidades de faturamento
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[#F69E15] mt-0.5 font-bold">✓</span>
+              <span className="text-[#FFD23F] mt-0.5 font-bold">✓</span>
               Um plano de ação de 90 dias para escalar suas vendas na Shopee
             </li>
           </ul>

@@ -1,105 +1,101 @@
 import { whatsappLink, socialProof } from '@/config/site';
 
-/**
- * /shopee Hero — solid Shopee orange background, seller-pain headline,
- * authority stats, yellow CTA.
- *
- * Multi-marketplace coverage (ML/Amazon/Shopee) lives in the sub-headline
- * text only — no logo strip, which used to duplicate that info and steal
- * ~100px from the first fold (worst on mobile, where most Shopee traffic
- * is).
- *
- * The copy leads with a specific Shopee seller pain ("anúncios não
- * vendem") and reframes it as a method problem, not luck — opening the
- * door to our diagnostic offer.
- */
+const entregas = [
+  'Análise da sua conta, anúncios e concorrência na Shopee',
+  'As 3 maiores oportunidades de faturamento',
+  'Um plano de ação para os próximos 90 dias',
+];
+
+const canais = [
+  { src: '/images/marketplaces/shopee.svg', alt: 'Shopee' },
+  { src: '/images/marketplaces/mercado-livre.svg', alt: 'Mercado Livre' },
+  { src: '/images/marketplaces/amazon.svg', alt: 'Amazon' },
+];
+
+/** Topo da /shopee: laranja da campanha, promessa à esquerda e oferta à direita. */
 export const HeroShopee = () => {
   const stats = [
     { value: socialProof.totalRevenue, label: socialProof.totalRevenueDescription },
+    { value: socialProof.brandsServed, label: 'marcas aceleradas' },
     { value: socialProof.averageGrowth, label: socialProof.averageGrowthDescription },
-    { value: `NPS ${socialProof.nps}`, label: socialProof.npsDescription },
+    { value: socialProof.nps, label: 'NPS dos clientes' },
   ];
 
   return (
-    <section className="text-white text-center py-12 md:py-16 lg:py-20 bg-gradient-to-br from-[#EE4D2D] to-[#F69E15]">
-      {/* Brand identity — white logo, links to home. */}
-      <div className="container mx-auto px-4 sm:px-6">
-        <a
-          href="/"
-          aria-label="E-Koncepto"
-          className="inline-block mb-8 md:mb-10"
-        >
+    <section id="hero" className="bg-[#EE4D2D] text-white">
+      <div className="container mx-auto px-5 sm:px-6 pt-8 md:pt-10">
+        <a href="/" aria-label="Ekoncepto" className="inline-block">
           <img
             src="/images/ekoncepto-logo branco.svg"
-            alt="E-Koncepto"
-            className="h-8 md:h-10 w-auto mx-auto"
+            alt="Ekoncepto"
+            className="h-7 md:h-8 w-auto brightness-0 invert"
             width={245}
             height={32}
           />
         </a>
-      </div>
 
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Eyebrow — contextual to where they came from. */}
-          <p className="inline-block text-sm md:text-base font-semibold tracking-wider uppercase text-white/90 mb-8 bg-white/15 backdrop-blur-sm rounded-full px-5 py-2">
-            Especialistas em Shopee
-          </p>
+        <div className="mt-10 md:mt-16 grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-end">
+          <div>
+            <p className="ek-enter mb-5 text-sm font-semibold">Especialistas em Shopee</p>
+            <h1 className="ek-title ek-enter [animation-delay:80ms] text-5xl sm:text-6xl lg:text-7xl">
+              Venda mais na Shopee, <span className="ek-marca">com método</span> e não com sorte.
+            </h1>
+            <p className="ek-enter [animation-delay:180ms] mt-6 max-w-xl text-lg md:text-xl leading-relaxed">
+              Cuidamos de anúncios, Shopee Ads, preço e promoções junto com o seu time. E não
+              paramos na Shopee.
+            </p>
 
-          {/* Seller-pain headline — provokes the specific Shopee frustration. */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] mb-6">
-            Seus anúncios na Shopee não vendem?{' '}
-            <span className="underline decoration-2 underline-offset-4">
-              É falta de método, não de sorte.
-            </span>
-          </h1>
+            <div className="ek-enter [animation-delay:240ms] mt-7">
+              <p className="mb-3 text-sm font-semibold">Aceleramos vendas nos três maiores canais</p>
+              <ul className="inline-flex flex-wrap items-center gap-x-7 gap-y-4 rounded-lg bg-white px-5 py-4">
+                {canais.map(canal => (
+                  <li key={canal.alt}>
+                    <img src={canal.src} alt={canal.alt} className="h-6 md:h-8 w-auto" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-          {/* Authority sub — one line, with the big number + multi-channel scope.
-              whitespace-nowrap no valor: "+R$ 330M" tem espaço interno e o
-              browser quebrava entre "+R$" e "330M" em viewports estreitas. */}
-          <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 text-white/95 font-medium">
-            O método que já moveu{' '}
-            <span className="whitespace-nowrap">{socialProof.totalRevenue}</span> em
-            marketplaces — com expertise em Mercado Livre, Amazon e Shopee para fazer
-            suas vendas decolarem.
-          </p>
-
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+          <div className="ek-enter [animation-delay:280ms] rounded-lg border-t-8 border-[#FFD23F] bg-white p-6 md:p-8 text-gray-900 shadow-2xl">
+            <h2 className="text-xl font-bold mb-4">Diagnóstico gratuito</h2>
+            <ul className="mb-7 divide-y divide-gray-200 text-gray-700">
+              {entregas.map(entrega => (
+                <li key={entrega} className="py-3">
+                  {entrega}
+                </li>
+              ))}
+            </ul>
             <a
               href={whatsappLink('shopee-hero')}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#EE4D2D] hover:bg-[#d4421f] text-white font-bold py-4 px-8 sm:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl ring-2 ring-white/30"
+              className="ek-btn w-full text-lg text-center"
             >
-              Quero vender mais
+              Quero meu diagnóstico Shopee
             </a>
-            <a
-              href="#cases"
-              className="bg-transparent border-2 border-white text-white font-bold py-4 px-8 sm:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:bg-white hover:text-[#EE4D2D]"
-            >
-              Ver quem já escalou
-            </a>
+            <p className="mt-3 text-center text-sm text-gray-500">
+              Para quem fatura acima de R$ 10 mil por mês · Resposta em 1 dia útil
+            </p>
           </div>
-
-          {/* Friction reducer. */}
-          <p className="text-base text-white/90 mb-14">
-            Diagnóstico gratuito · Resposta em 1 dia útil
-          </p>
         </div>
 
-        {/* Authority stats — white numbers pop on orange. */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto mb-8">
+      </div>
+
+      <div className="mt-14 md:mt-20 bg-[#1c110d]">
+        <dl className="container mx-auto grid divide-y divide-white/15 px-5 sm:px-6 py-3 md:flex md:flex-wrap md:justify-between md:gap-x-10 md:gap-y-8 md:divide-y-0 md:py-9">
           {stats.map(stat => (
-            <div key={stat.label} className="text-center">
-              {/* nowrap: valor grande não pode quebrar no meio (ex. "+R$" e
-                  "330M" em linhas separadas) quando a coluna estreita. */}
-              <div className="text-4xl md:text-5xl font-black text-white mb-2 whitespace-nowrap">
+            <div
+              key={stat.label}
+              className="grid grid-cols-[10.5rem_1fr] items-center gap-4 py-4 md:flex md:flex-col-reverse md:items-start md:justify-end md:gap-0 md:py-0"
+            >
+              <dt className="order-2 text-base md:order-none md:text-sm">{stat.label}</dt>
+              <dd className="ek-title tabular-nums whitespace-nowrap text-4xl md:text-5xl text-[#FFD23F]">
                 {stat.value}
-              </div>
-              <div className="text-base text-white/90">{stat.label}</div>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

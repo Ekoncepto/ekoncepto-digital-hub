@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEkMotion } from '@/hooks/useEkMotion';
 import HeroShopee from '@/components/sections/shopee/HeroShopee';
 import CasesShopee from '@/components/sections/shopee/CasesShopee';
 import ServicesShopee from '@/components/sections/shopee/ServicesShopee';
@@ -23,8 +24,10 @@ import { Footer } from '@/components/sections/Footer';
  * automatically without code changes inside each component.
  */
 const Shopee = () => {
+  useEkMotion();
+
   return (
-    <>
+    <div className="ek-site">
       <main>
         <HeroShopee />
         {/* Promo 01/09 (auto-expira após o fim do dia 01/09): gestão de
@@ -38,7 +41,7 @@ const Shopee = () => {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 };
 
