@@ -10,6 +10,9 @@ const lucas = founders.find((f) => f.name === 'Lucas Reina')!;
 // Se ficar vazio, o botão de WhatsApp não aparece.
 const meuWhatsapp = '5511919416730';
 
+// Com utm_*, a origem chega junto do lead na planilha e no GA4.
+const diagnostico = '/diagnostico?utm_source=instagram&utm_medium=bio';
+
 const contatos = [
   ...(meuWhatsapp
     ? [{ title: 'Falar com a Ekoncepto', detail: 'WhatsApp', url: `https://wa.me/${meuWhatsapp}` }]
@@ -92,6 +95,14 @@ const foto = '/images/lucas-reina-links.webp';
         </dl>
         <p class="nota">Números da Ekoncepto.</p>
 
+        <a class="cta" href={diagnostico}>
+          <span>
+            <strong>Quero um diagnóstico</strong>
+            <small>Gratuito, para quem fatura acima de R$ 10 mil por mês</small>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+
         {grupos.map((grupo) => (
           <section>
             <h2>{grupo.label}</h2>
@@ -149,6 +160,24 @@ const foto = '/images/lucas-reina-links.webp';
   main { padding: 28px 24px 48px; }
   .lead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
   .bio { margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--cinza); }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 6px;
+    background: var(--verde);
+    color: var(--papel);
+    text-decoration: none;
+    transition: background-color .15s;
+  }
+  .cta:hover, .cta:focus-visible { background: var(--tinta); outline: none; }
+  .cta strong { display: block; font-size: 24px; font-stretch: 82%; font-weight: 800; line-height: 1.15; }
+  .cta small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; }
+  .cta svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 
   section { margin-top: 36px; }
   h2 { font-size: 13px; font-weight: 600; color: var(--cinza); padding-bottom: 10px; border-bottom: 2px solid var(--tinta); }
